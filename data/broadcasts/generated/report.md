@@ -1,6 +1,6 @@
 # 保存済みの放送履歴（今回のAI処理一覧ではありません）
 
-放送日: 処理済み 15 / 保留 0
+放送日: 処理済み 16 / 保留 0
 
 放送日ごとの予告・OAまとめ・番組表をAIで統合します。検証後にmainへ自動pushします。
 
@@ -28,3 +28,4 @@
 | 2026-11-08 | accepted | [温泉同好会 in ベトナム](https://www.nkt-tv.co.jp/program/detail.php?date=261108&no=22) | VN | 企画を取得 |
 | 2026-11-22 | accepted | [秋のお祭り大合宿SP](https://www.nkt-tv.co.jp/program/detail.php?date=261122&no=22) | JP | 企画を取得 |
 | 2026-12-06 | accepted | [イッテQ！登山部カレンダープロジェクト](https://www.ntv.co.jp/q/articles/304a1eyqh4jwtp5eeb9.html) | JP | 企画を取得 |
+| 2026-12-20 | accepted | [イッテQ！2026年末総決算アワード](https://www.nkt-tv.co.jp/program/detail.php?date=261220&no=22) | — | 企画を取得 |
