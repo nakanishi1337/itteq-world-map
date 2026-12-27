@@ -1,6 +1,6 @@
 # 保存済みの放送履歴（今回のAI処理一覧ではありません）
 
-放送日: 処理済み 16 / 保留 0
+放送日: 処理済み 17 / 保留 0
 
 放送日ごとの予告・OAまとめ・番組表をAIで統合します。検証後にmainへ自動pushします。
 
@@ -29,3 +29,7 @@
 | 2026-11-22 | accepted | [秋のお祭り大合宿SP](https://www.nkt-tv.co.jp/program/detail.php?date=261122&no=22) | JP | 企画を取得 |
 | 2026-12-06 | accepted | [イッテQ！登山部カレンダープロジェクト](https://www.ntv.co.jp/q/articles/304a1eyqh4jwtp5eeb9.html) | JP | 企画を取得 |
 | 2026-12-20 | accepted | [イッテQ！2026年末総決算アワード](https://www.nkt-tv.co.jp/program/detail.php?date=261220&no=22) | — | 企画を取得 |
+| 2026-12-27 | accepted | [20年目新企画！世界の果てまでイッテテイク](https://www.ntv.co.jp/q/articles/304gx9579xcahh27gcv.html) | IS | 企画を取得 |
+| 2026-12-27 | accepted | [オーシャンズ金子のカレンダープロジェクト](https://www.ntv.co.jp/q/articles/30460dvu4jku87z0cs2.html) | PH | 企画を取得 |
+| 2026-12-27 | accepted | [世界で一番盛り上がるのは何祭り？ in ベルギー](https://www.ntv.co.jp/q/articles/3040ku56cjpcehhcls4.html) | BE | 企画を取得 |
+| 2026-12-27 | accepted | [出川女子会 in 石垣島](https://www.ntv.co.jp/q/articles/304ajpfnf9wuzt7tp5l.html) | JP | 企画を取得 |

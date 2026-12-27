@@ -15456,5 +15456,74 @@
       "https://www.ntv.co.jp/q/articles/304a1eyqh4jwtp5eeb9.html",
       "https://www.ntv.co.jp/q/articles/304ql0wwnlqhv99n4vu.html"
     ]
+  },
+  {
+    "projectId": "broadcast:2026-12-27:6ab1ac959a31aa90",
+    "date": "2026-12-27",
+    "project": "出川女子会 in 石垣島",
+    "performers": [
+      "出川哲朗",
+      "塚本恋乃葉",
+      "横田真悠",
+      "河北麻友子",
+      "箭内夢菜",
+      "谷まりあ"
+    ],
+    "countryCode": "JP",
+    "countryName": "日本",
+    "source": "https://www.ntv.co.jp/q/articles/304ajpfnf9wuzt7tp5l.html",
+    "sources": [
+      "https://www.ntv.co.jp/q/articles/304ajpfnf9wuzt7tp5l.html",
+      "https://www.ntv.co.jp/q/articles/304kw4u6x9f6t7o1b58.html"
+    ]
+  },
+  {
+    "projectId": "broadcast:2026-12-27:940c10c8413b4144",
+    "date": "2026-12-27",
+    "project": "世界で一番盛り上がるのは何祭り？ in ベルギー",
+    "performers": [
+      "大石ライアン大祐",
+      "宮川大輔",
+      "手越祐也",
+      "澤井一希"
+    ],
+    "countryCode": "BE",
+    "countryName": "ベルギー",
+    "source": "https://www.ntv.co.jp/q/articles/3040ku56cjpcehhcls4.html",
+    "sources": [
+      "https://www.ntv.co.jp/q/articles/3040ku56cjpcehhcls4.html",
+      "https://www.ntv.co.jp/q/articles/304kw4u6x9f6t7o1b58.html"
+    ]
+  },
+  {
+    "projectId": "broadcast:2026-12-27:b9b16d62596a0657",
+    "date": "2026-12-27",
+    "project": "オーシャンズ金子のカレンダープロジェクト",
+    "performers": [
+      "金子貴俊"
+    ],
+    "countryCode": "PH",
+    "countryName": "フィリピン共和国",
+    "source": "https://www.ntv.co.jp/q/articles/30460dvu4jku87z0cs2.html",
+    "sources": [
+      "https://www.ntv.co.jp/q/articles/30460dvu4jku87z0cs2.html",
+      "https://www.ntv.co.jp/q/articles/304kw4u6x9f6t7o1b58.html"
+    ]
+  },
+  {
+    "projectId": "broadcast:2026-12-27:e84b2848db7832b1",
+    "date": "2026-12-27",
+    "project": "20年目新企画！世界の果てまでイッテテイク",
+    "performers": [
+      "アイナ・ジ・エンド",
+      "イモトアヤコ"
+    ],
+    "countryCode": "IS",
+    "countryName": "アイスランド",
+    "source": "https://www.ntv.co.jp/q/articles/304gx9579xcahh27gcv.html",
+    "sources": [
+      "https://www.ntv.co.jp/q/articles/304gx9579xcahh27gcv.html",
+      "https://www.ntv.co.jp/q/articles/304kw4u6x9f6t7o1b58.html"
+    ]
   }
 ]
