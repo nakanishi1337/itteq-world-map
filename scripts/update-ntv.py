@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 from zoneinfo import ZoneInfo
 from broadcasts.common import ROOT, split_episodes, read_json, write_json, request
-from broadcasts.openai import OpenAI
+from broadcasts.openrouter import OpenRouter
 from broadcasts.pipeline import COUNTRIES, decide, make_episodes
 from broadcasts.sources import NTV, articles_documents, schedules
 
@@ -31,7 +31,9 @@ def report(decisions, warnings):
              '放送日ごとの予告・OAまとめ・番組表をAIで統合します。検証後にmainへ自動pushします。', '',
              '| 放送日 | 状態 | 企画 | 国 | 処理結果 |', '|---|---|---|---|---|']
     for d in decisions:
-        result = {'openai_projects': '企画を取得', 'openai_empty': '取得できた企画なし'}.get(d['reason'], '取得保留: ' + d['reason'])
+        # openai_* は OpenRouter に切り替える前の記録
+        result = {'ai_projects': '企画を取得', 'ai_empty': '取得できた企画なし',
+                  'openai_projects': '企画を取得', 'openai_empty': '取得できた企画なし'}.get(d['reason'], '取得保留: ' + d['reason'])
         for p in d['projects'] or [None]:
             title = p['project'].replace('|', '／').replace('\n', ' ') if p else '—'
             if p:
@@ -78,7 +80,7 @@ def run_report(since, today, runs, client, warnings):
         lines += ['', '## API呼び出し前の保留', '']
         lines += [f"- {r['date']}: {r['decision']['reason']}" for r in no_request]
     if client.usage:
-        lines += ['', f"トークン使用量: 入力 {client.usage.get('input_tokens', 0)} / 出力 {client.usage.get('output_tokens', 0)}"]
+        lines += ['', f"トークン使用量: 入力 {client.usage.get('prompt_tokens', 0)} / 出力 {client.usage.get('completion_tokens', 0)} / 費用 ${client.usage.get('cost', 0):.5f}"]
     if warnings:
         lines += ['', '## 取得上の注意', ''] + ['- ' + w for w in sorted(set(warnings))]
     return '\n'.join(lines) + '\n'
@@ -91,7 +93,7 @@ def main():
     p.add_argument('--today', type=dt.date.fromisoformat, default=dt.datetime.now(ZoneInfo('Asia/Tokyo')).date())
     p.add_argument('--cache-dir', type=Path, default=ROOT / '.cache/ntv')
     p.add_argument('--output-dir', type=Path, help='検証用出力先。省略時はリポジトリのデータを更新')
-    p.add_argument('--offline', action='store_true', help='--input必須。通信せず、番組表・OpenAI回答は保存済み資料のみ')
+    p.add_argument('--offline', action='store_true', help='--input必須。通信せず、番組表・AI回答は保存済み資料のみ')
     p.add_argument('--validate-only', action='store_true')
     args = p.parse_args()
     args.since = args.since or month_before(args.today)
@@ -122,7 +124,7 @@ def main():
     # Old per-project decisions are replaced date by date after successful extraction.
     old = {d['date']: d for d in old_manifest.get('broadcasts', [])}
     _, previous = split_episodes(read_json(episode_path, legacy))
-    client = OpenAI(args.cache_dir / 'openai', offline=args.offline)
+    client = OpenRouter(args.cache_dir / 'openrouter', offline=args.offline)
     grouped = {}
     for doc in docs:
         if args.since.isoformat() <= doc['date'] <= args.today.isoformat():

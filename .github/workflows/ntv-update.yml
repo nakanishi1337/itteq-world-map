@@ -34,7 +34,7 @@ jobs:
         run: python3 -m unittest discover -s scripts/tests -v
       - name: Collect and resolve
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python3 scripts/update-ntv.py
       - run: python3 scripts/update-ntv.py --validate-only
       - run: npm run lint
