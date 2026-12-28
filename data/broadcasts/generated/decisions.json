@@ -800,13 +800,13 @@
           "url": "https://www.ntv.co.jp/q/articles/304ql0wwnlqhv99n4vu.html"
         }
       ],
-      "inputHash": "8dc1c017f8d762c9bb41d64b7043f1f64a2edb513610309c1f1167484c2a53b2",
-      "model": "gpt-6-sol",
+      "inputHash": "5ff68118f3b3d88934d85e2ad5eded90428193ded48ffcde943ec890c82cb132",
+      "model": "deepseek/deepseek-v4.1-flash",
       "status": "accepted",
-      "reason": "openai_projects",
+      "reason": "ai_projects",
       "projects": [
         {
-          "project": "イッテQ！登山部カレンダープロジェクト",
+          "project": "イッテQ！登山部SP",
           "performers": [
             "イモトアヤコ",
             "内村光良",
@@ -849,13 +849,13 @@
           "url": "https://www.ntv.co.jp/q/articles/304lxsi269ck7i2s32g.html"
         }
       ],
-      "inputHash": "efc3d10dfb0411e0067af92ac31f0d1312fa02040cf7299d309b705050051bcd",
-      "model": "gpt-6-sol",
+      "inputHash": "871cb81fcad8d9f84d8ab74e7d61fcdc68bb0b86fa5e4660f08700f694489342",
+      "model": "deepseek/deepseek-v4.1-flash",
       "status": "accepted",
-      "reason": "openai_projects",
+      "reason": "ai_projects",
       "projects": [
         {
-          "project": "イッテQ！2026年末総決算アワード",
+          "project": "2026年末総決算アワード",
           "performers": [
             "いとうあさこ",
             "ちゃんみな",
@@ -925,10 +925,10 @@
           "url": "https://www.ntv.co.jp/q/articles/304kw4u6x9f6t7o1b58.html"
         }
       ],
-      "inputHash": "f22ce1582d458fe5777455417a5843a4bc48920877c4a66b1becbdf5f08bdd65",
-      "model": "gpt-6-sol",
+      "inputHash": "96244a32feeef625ad90c8652384685440e191eff1f72579b52c7c02bf4f969c",
+      "model": "deepseek/deepseek-v4.1-flash",
       "status": "accepted",
-      "reason": "openai_projects",
+      "reason": "ai_projects",
       "projects": [
         {
           "project": "20年目新企画！世界の果てまでイッテテイク",
@@ -940,6 +940,7 @@
             "IS"
           ],
           "sourceUrls": [
+            "https://www.nkt-tv.co.jp/program/detail.php?date=261227&no=22",
             "https://www.ntv.co.jp/q/articles/304gx9579xcahh27gcv.html",
             "https://www.ntv.co.jp/q/articles/304kw4u6x9f6t7o1b58.html"
           ]
@@ -953,6 +954,7 @@
             "PH"
           ],
           "sourceUrls": [
+            "https://www.nkt-tv.co.jp/program/detail.php?date=261227&no=22",
             "https://www.ntv.co.jp/q/articles/30460dvu4jku87z0cs2.html",
             "https://www.ntv.co.jp/q/articles/304kw4u6x9f6t7o1b58.html"
           ]
@@ -969,6 +971,7 @@
             "BE"
           ],
           "sourceUrls": [
+            "https://www.nkt-tv.co.jp/program/detail.php?date=261227&no=22",
             "https://www.ntv.co.jp/q/articles/3040ku56cjpcehhcls4.html",
             "https://www.ntv.co.jp/q/articles/304kw4u6x9f6t7o1b58.html"
           ]
@@ -987,6 +990,7 @@
             "JP"
           ],
           "sourceUrls": [
+            "https://www.nkt-tv.co.jp/program/detail.php?date=261227&no=22",
             "https://www.ntv.co.jp/q/articles/304ajpfnf9wuzt7tp5l.html",
             "https://www.ntv.co.jp/q/articles/304kw4u6x9f6t7o1b58.html"
           ]
