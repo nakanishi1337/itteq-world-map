@@ -20,7 +20,7 @@ class UpdateWindowTests(unittest.TestCase):
     def test_summary_distinguishes_actual_calls_cache_and_unchanged(self):
         runs=[]
         for date,mode,calls,status in [('2026-09-06','ai',1,'accepted'),('2026-09-13','unchanged',0,'accepted'),('2026-09-20','cache',0,'accepted'),('2026-09-27','ai',1,'pending')]:
-            runs.append({'date':date,'mode':mode,'apiRequests':calls,'trigger':'未処理','decision':{'status':status,'reason':'openai_http_429' if status=='pending' else 'openai_projects','projects':[{'project':'古い企画' if status=='pending' else '取得企画'}]}})
+            runs.append({'date':date,'mode':mode,'apiRequests':calls,'trigger':'未処理','decision':{'status':status,'reason':'openrouter_http_429' if status=='pending' else 'ai_projects','projects':[{'project':'古い企画' if status=='pending' else '取得企画'}]}})
         report=updater.run_report(dt.date(2026,8,30),dt.date(2026,9,30),runs,SimpleNamespace(calls=2,usage={}),[])
         self.assertIn('AI呼び出し: **2回**',report)
         self.assertIn('変更なし: 2026-09-13',report)
@@ -41,7 +41,7 @@ class UpdateWindowTests(unittest.TestCase):
                 client.calls+=1
                 return {'projects':[]}
             argv=['update','--input',str(source),'--offline','--today','2026-09-30','--output-dir',str(out),'--cache-dir',str(folder/'cache')]
-            with patch('sys.argv',argv),patch('builtins.print'),patch('broadcasts.openai.OpenAI.extract',autospec=True,side_effect=extract) as api:
+            with patch('sys.argv',argv),patch('builtins.print'),patch('broadcasts.openrouter.OpenRouter.extract',autospec=True,side_effect=extract) as api:
                 updater.main()
                 self.assertEqual([c.args[1]['broadcastDate'] for c in api.call_args_list],['2026-08-30','2026-09-30'])
                 self.assertEqual(read_json(out/'episodes.json'),original)

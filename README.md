@@ -32,11 +32,11 @@ npm run dev
 - Build command: `npm run build`
 - Build output directory: `dist`
 
-サイトの配信にはバックエンドや環境変数は不要です。データ更新用のGitHub Actionsでは `OPENAI_API_KEY` を使用します。
+サイトの配信にはバックエンドや環境変数は不要です。データ更新用のGitHub Actionsでは `OPENROUTER_API_KEY` を使用します。
 
-## 公式資料とOpenAIによる週次更新
+## 公式資料とAIによる週次更新
 
-`python3 scripts/update-ntv.py` で予告・OAまとめ・番組表を静的に取得し、放送日ごとにOpenAIへ送ります。
+`python3 scripts/update-ntv.py` で予告・OAまとめ・番組表を静的に取得し、放送日ごとにOpenRouter経由でDeepSeekへ送ります。
 企画の統合、出演者、訪問国、総集編の判別はAIに任せます。片方の資料しかない日も処理します。
 総集編・アワードも放送履歴に企画名を残し、訪問国を空にして地図の件数には加えません。
 OAまとめは記事の日付、予告はタイトルから取得した放送日を使います。

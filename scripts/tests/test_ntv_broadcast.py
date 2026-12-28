@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from broadcasts.common import ROOT, LEGACY_COUNT, read_json, split_episodes
 from broadcasts.sources import articles_documents, parse_schedule
 from broadcasts.pipeline import decide, make_episodes, validate_answer
-from broadcasts.openai import OpenAI, OpenAIUnavailable, output
+from broadcasts.openrouter import OpenRouter, AIUnavailable, output
 
 DOC={'date':'2026-09-27','title':'企画','text':'本文','kind':'summary','url':'https://www.ntv.co.jp/q/articles/example.html'}
 ANSWER={'projects':[{'project':'企画','performers':['A','B'],'countries':['FR','GB'],'sourceUrls':[DOC['url']]}]}
@@ -32,7 +32,7 @@ class BroadcastTests(unittest.TestCase):
         self.assertIs(decide(DOC['date'],[DOC],client,first),first)
         self.assertEqual(client.extract.call_count,1)
         changed=dict(DOC,text='変更')
-        client.extract.side_effect=OpenAIUnavailable('openai_http_429')
+        client.extract.side_effect=AIUnavailable('openrouter_http_429')
         failed=decide(DOC['date'],[changed],client,first)
         self.assertEqual(make_episodes([failed],episodes),episodes)
         client.extract.side_effect=None;client.extract.return_value={'projects':[]}
@@ -55,7 +55,7 @@ class BroadcastTests(unittest.TestCase):
         self.assertEqual(len(episodes), 2)
         self.assertTrue(all(e['project'] == '企画' for e in episodes))
         self.assertIs(decide(DOC['date'], [DOC], client, decision), decision)
-        client.extract.side_effect = OpenAIUnavailable('openai_http_429')
+        client.extract.side_effect = AIUnavailable('openrouter_http_429')
         failed = decide(DOC['date'], [dict(DOC,text='変更')], client, decision)
         self.assertEqual(failed['projects'], decision['projects'])
         self.assertEqual(make_episodes([failed], episodes), episodes)
@@ -76,21 +76,23 @@ class BroadcastTests(unittest.TestCase):
         self.assertEqual(validate_answer(ANSWER,[DOC]),ANSWER)
         for key,value in [('countries',['ZZ']),('performers','A'),('sourceUrls',['https://bad.test'])]:
             bad=copy.deepcopy(ANSWER);bad['projects'][0][key]=value
-            with self.assertRaises(OpenAIUnavailable):validate_answer(bad,[DOC])
-        with self.assertRaises(OpenAIUnavailable):output({'status':'incomplete'},lambda v:v)
-        with self.assertRaises(OpenAIUnavailable):output({'status':'completed','output':[{'content':[{'type':'refusal'}]}]},lambda v:v)
+            with self.assertRaises(AIUnavailable):validate_answer(bad,[DOC])
+        with self.assertRaises(AIUnavailable):output({'choices':[{'finish_reason':'length','message':{'content':'{}'}}]},lambda v:v)
+        with self.assertRaises(AIUnavailable):output({'error':{'code':502}},lambda v:v)
+        with self.assertRaises(AIUnavailable):output({'choices':[{'finish_reason':'stop','message':{'refusal':'no'}}]},lambda v:v)
 
     def test_cache_and_failed_requests_not_cached(self):
         with tempfile.TemporaryDirectory() as temp:
-            client=OpenAI(Path(temp));response={'status':'completed','output':[{'content':[{'type':'output_text','text':json.dumps(ANSWER)}]}],'usage':{'input_tokens':100,'output_tokens':20}}
-            with patch.dict('os.environ',{'OPENAI_API_KEY':'test'}),patch('broadcasts.openai.request',return_value=json.dumps(response)) as request:
+            client=OpenRouter(Path(temp));response={'choices':[{'finish_reason':'stop','message':{'content':json.dumps(ANSWER)}}],'usage':{'prompt_tokens':100,'completion_tokens':20,'cost':0.0001}}
+            with patch.dict('os.environ',{'OPENROUTER_API_KEY':'test'}),patch('broadcasts.openrouter.request',return_value=json.dumps(response)) as request:
                 first=decide(DOC['date'],[DOC],client)
                 client.offline=True
                 self.assertEqual(decide(DOC['date'],[DOC],client),first)
                 self.assertEqual(request.call_count,1)
-                self.assertEqual(client.usage['input_tokens'],100)
+                self.assertEqual(client.usage['prompt_tokens'],100)
+                self.assertEqual(client.usage['cost'],0.0001)
             client.offline=False
-            with patch.dict('os.environ',{'OPENAI_API_KEY':'test'}),patch('broadcasts.openai.request',side_effect=OSError('offline')) as request:
+            with patch.dict('os.environ',{'OPENROUTER_API_KEY':'test'}),patch('broadcasts.openrouter.request',side_effect=OSError('offline')) as request:
                 for _ in range(2):self.assertEqual(decide(DOC['date'],[dict(DOC,text='changed')],client)['status'],'pending')
                 self.assertEqual(request.call_count,2)
 
@@ -115,7 +117,7 @@ class BroadcastTests(unittest.TestCase):
             with patch('sys.argv',args),patch('builtins.print'):
                 updater.main()
                 self.assertEqual(read_json(out/'episodes.json'),original)
-                with patch('broadcasts.openai.OpenAI.extract',return_value=ANSWER) as api:
+                with patch('broadcasts.openrouter.OpenRouter.extract',return_value=ANSWER) as api:
                     updater.main();updater.main();self.assertEqual(api.call_count,1)
                 result=read_json(out/'episodes.json')
                 self.assertEqual(result[:LEGACY_COUNT],original[:LEGACY_COUNT])
